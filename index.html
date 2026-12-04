@@ -200,13 +200,13 @@ function add(role,text,img){
   const im = document.createElement('img');
   im.className = 'generated';
   im.src = img;
-  im.alt = 'Hasil gambar Brain Image';
+  im.alt = 'Hasil gambar AI';
   p.append(im);
 
   const a = document.createElement('a');
   a.className = 'download';
   a.href = img;
-  a.download = 'brain-image.png';
+  a.download = 'chatgpt-ai-image.png';
   a.textContent = '⬇ Download gambar';
   p.append(a);
  }
@@ -284,7 +284,7 @@ $('#prompt').onkeydown = e => {
  }
 };
 
-// BRAIN IMAGE LOCAL GENERATOR
+// IMAGE GENERATOR API
 $('#image').onclick = async () => {
  const prompt = $('#prompt').value.trim();
 
@@ -296,10 +296,10 @@ $('#image').onclick = async () => {
  add('user','Buat gambar: ' + prompt);
 
  $('#image').disabled = true;
- $('#status').textContent = 'Brain Image sedang membuat gambar...';
+ $('#status').textContent = 'AI sedang membuat gambar...';
 
  try{
-  const r = await fetch('http://127.0.0.1:3001/api/image',{
+  const r = await fetch('/api/image',{
    method:'POST',
    headers:{'Content-Type':'application/json'},
    body:JSON.stringify({prompt})
@@ -309,11 +309,11 @@ $('#image').onclick = async () => {
 
   if(!r.ok)throw Error(d.error || 'Gagal membuat gambar.');
 
-  add('ai','Gambar berhasil dibuat oleh Brain Image.',d.image);
+  add('ai','Gambar berhasil dibuat.',d.image);
   $('#prompt').value = '';
 
  }catch(e){
-  add('ai','Brain Image error: ' + e.message);
+  add('ai','Gagal membuat gambar: ' + e.message);
  }finally{
   $('#image').disabled = false;
   $('#status').textContent = '';
