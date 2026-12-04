@@ -1,136 +1,325 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChatGPT AI beta.01</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#858585;color:white;font:16px Arial;height:100vh;overflow:hidden}
-header{height:74px;background:#176b38;display:flex;align-items:center;padding:0 5%;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;font-size:clamp(28px,4vw,46px);font-weight:bold}
-.brand img{width:56px;height:56px;object-fit:cover}
-#menu{margin-left:auto;background:none;border:3px solid white;width:54px;height:54px;display:grid;place-content:center;gap:6px}
-#menu i{display:block;width:32px;height:4px;background:white}
-main{height:calc(100vh - 74px);display:flex;justify-content:center;padding:0 12px 12px}
-.shell{width:min(960px,100%);display:flex;flex-direction:column;min-height:0}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#858585;color:white;
+ font:16px Arial;height:100vh;overflow:hidden
+}
+header{
+ height:74px;background:#176b38;display:flex;
+ align-items:center;padding:0 5%;gap:12px
+}
+.brand{
+ display:flex;align-items:center;gap:12px;
+ font-size:clamp(25px,4vw,42px);font-weight:bold
+}
+.brand img{width:52px;height:52px;object-fit:cover}
+#menu{
+ margin-left:auto;background:none;border:3px solid white;
+ width:54px;height:54px;display:grid;place-content:center;gap:6px
+}
+#menu i{display:block;width:30px;height:4px;background:white}
+main{
+ height:calc(100vh - 74px);display:flex;
+ justify-content:center;padding:0 12px 12px
+}
+.shell{
+ width:min(960px,100%);display:flex;
+ flex-direction:column;min-height:0
+}
 #messages{flex:1;overflow:auto}
-.panel{padding:14px 10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
-.ai{background:#176b38;min-height:140px}.user{background:#666;text-align:right}
-.head{display:flex;align-items:center;gap:10px;margin-bottom:36px}
+.panel{
+ padding:14px 10px;white-space:pre-wrap;
+ overflow-wrap:anywhere;line-height:1.5
+}
+.ai{background:#176b38;min-height:100px}
+.user{background:#666;text-align:right}
+.head{
+ display:flex;align-items:center;gap:10px;margin-bottom:25px
+}
 .head img{width:38px;height:38px;object-fit:cover}
 .user .head{justify-content:flex-end;margin:0 0 10px}
-.generated{display:block;max-width:100%;max-height:680px;margin-top:12px}
-.composer{background:#176b38;padding:12px;display:flex;flex-direction:column;gap:8px}
-textarea{min-height:88px;resize:vertical;background:transparent;border:0;outline:0;color:white;font:16px Arial}
+.generated{
+ display:block;max-width:100%;max-height:680px;
+ margin-top:12px;border-radius:5px
+}
+.download{
+ display:inline-block;color:white;margin-top:10px;
+ font-weight:bold
+}
+.composer{
+ background:#176b38;padding:12px;
+ display:flex;flex-direction:column;gap:8px
+}
+textarea{
+ min-height:88px;resize:vertical;background:transparent;
+ border:0;outline:0;color:white;font:16px Arial;width:100%
+}
 textarea::placeholder{color:white}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tools button{background:white;color:#176b38;border:0;padding:11px 16px;font-weight:bold;cursor:pointer}
+.tools{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;flex-wrap:wrap
+}
+.tools button{
+ background:white;color:#176b38;border:0;
+ padding:11px 16px;font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5;cursor:wait}
 .status{font-size:12px;min-height:16px}
-.drawer{display:none;position:fixed;z-index:3;right:15px;top:84px;background:#f4f6f4;color:#17221b;padding:18px;width:min(300px,calc(100vw - 30px));box-shadow:0 5px 25px #0005}
-.drawer.open{display:block}.drawer label{display:block;margin:12px 0 5px;font-size:13px}
-.drawer select,.drawer button{width:100%;padding:10px;margin-bottom:8px}
+.drawer{
+ display:none;position:fixed;z-index:3;right:15px;top:84px;
+ background:#f4f6f4;color:#17221b;padding:18px;
+ width:min(300px,calc(100vw - 30px));
+ box-shadow:0 5px 25px #0005
+}
+.drawer.open{display:block}
+.drawer label{display:block;margin:12px 0 5px;font-size:13px}
+.drawer select,.drawer button{
+ width:100%;padding:10px;margin-bottom:8px
+}
 .drawer button{background:white;border:1px solid #ddd;text-align:left}
-.file{cursor:pointer;font-size:13px}.file input{display:none}
-@media(max-width:600px){header{height:62px;padding:0 10px}.brand img{width:44px;height:44px}main{height:calc(100vh - 62px);padding:0 6px 6px}}
+.file{cursor:pointer;font-size:13px}
+.file input{display:none}
+@media(max-width:600px){
+ header{height:62px;padding:0 10px}
+ .brand img{width:44px;height:44px}
+ main{height:calc(100vh - 62px);padding:0 6px 6px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="brand"><img src="/logo.webp" alt="Logo"><span>ChatGPT AI beta.01</span></div>
-<button id="menu"><i></i><i></i><i></i></button>
+ <div class="brand">
+  <img src="/logo.webp" alt="Logo">
+  <span>ChatGPT AI beta.01</span>
+ </div>
+ <button id="menu"><i></i><i></i><i></i></button>
 </header>
 
 <aside class="drawer" id="drawer">
-<b>Pengaturan</b>
-<label>Bahasa</label>
-<select id="lang"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select>
-<label>Model chat</label>
-<select id="model"><option value="chatgpt-beta-0.1-test">ChatGPT beta 0.1 test</option></select>
-<label>Tampilan</label>
-<select id="theme"><option value="gray">Abu-abu + Hijau</option><option value="light">Terang</option></select>
-<button id="clear">Hapus percakapan</button>
+ <b>Pengaturan</b>
+
+ <label>Bahasa</label>
+ <select id="lang">
+  <option value="id">Bahasa Indonesia</option>
+  <option value="en">English</option>
+ </select>
+
+ <label>Model chat</label>
+ <select id="model">
+  <option value="chatgpt-beta-0.1-test">ChatGPT beta 0.1 test</option>
+ </select>
+
+ <label>Tampilan</label>
+ <select id="theme">
+  <option value="gray">Abu-abu + Hijau</option>
+  <option value="light">Terang</option>
+ </select>
+
+ <button id="clear">Hapus percakapan</button>
 </aside>
 
 <main>
 <section class="shell">
-<div id="messages">
-<div class="panel ai">
-<div class="head"><img src="/logo.webp"><b>ChatGPT AI beta.01</b></div>
-Halo! Tulis pesan untuk chat atau tekan BUAT GAMBAR.
-</div>
-</div>
-<form class="composer" id="form">
-<textarea id="prompt" placeholder="Tulis pesan atau prompt gambar..." required></textarea>
-<div class="tools">
-<label class="file">＋ Lampirkan file<input type="file" id="file" accept=".txt,.md,.csv,.json"></label>
-<div><button type="button" id="image">BUAT GAMBAR</button> <button id="send">KIRIM ↗</button></div>
-</div>
-<div class="status" id="status"></div>
-</form>
+
+ <div id="messages">
+  <div class="panel ai">
+   <div class="head">
+    <img src="/logo.webp" alt="">
+    <b>ChatGPT AI beta.01</b>
+   </div>
+   Halo! Selamat datang. Tulis pesan atau tekan BUAT GAMBAR.
+  </div>
+ </div>
+
+ <form class="composer" id="form">
+  <textarea id="prompt"
+   placeholder="Tulis pesan atau prompt gambar..."
+   required></textarea>
+
+  <div class="tools">
+   <label class="file">
+    ＋ Lampirkan file
+    <input type="file" id="file" accept=".txt,.md,.csv,.json">
+   </label>
+
+   <div>
+    <button type="button" id="image">BUAT GAMBAR</button>
+    <button type="submit" id="send">KIRIM ↗</button>
+   </div>
+  </div>
+
+  <div class="status" id="status"></div>
+ </form>
+
 </section>
 </main>
 
 <script>
-const $=s=>document.querySelector(s),messages=$('#messages');
-let history=[];
+const $ = s => document.querySelector(s);
+const messages = $('#messages');
+let history = [];
 
 function add(role,text,img){
-let p=document.createElement('div');
-p.className='panel '+(role==='user'?'user':'ai');
-let h=document.createElement('div');h.className='head';
-if(role==='ai'){
-let im=document.createElement('img');im.src='/logo.webp';h.append(im);
-let b=document.createElement('b');b.textContent='ChatGPT AI beta.01';h.append(b);
-}else{
-let b=document.createElement('b');b.textContent='Kamu';h.append(b);
-}
-p.append(h);
-let t=document.createElement('div');t.textContent=text;p.append(t);
-if(img){
-let im=document.createElement('img');im.className='generated';im.src=img;p.append(im);
-let a=document.createElement('a');a.href=img;a.download='chatgpt-ai-image.png';a.textContent='Download gambar';a.style.color='white';p.append(a);
-}
-messages.append(p);messages.scrollTop=messages.scrollHeight;
+ const p = document.createElement('div');
+ p.className = 'panel ' + (role === 'user' ? 'user' : 'ai');
+
+ const h = document.createElement('div');
+ h.className = 'head';
+
+ if(role === 'ai'){
+  const im = document.createElement('img');
+  im.src = '/logo.webp';
+  h.append(im);
+
+  const b = document.createElement('b');
+  b.textContent = 'ChatGPT AI beta.01';
+  h.append(b);
+ }else{
+  const b = document.createElement('b');
+  b.textContent = 'Kamu';
+  h.append(b);
+ }
+
+ p.append(h);
+
+ const t = document.createElement('div');
+ t.textContent = text;
+ p.append(t);
+
+ if(img){
+  const im = document.createElement('img');
+  im.className = 'generated';
+  im.src = img;
+  im.alt = 'Hasil gambar Brain Image';
+  p.append(im);
+
+  const a = document.createElement('a');
+  a.className = 'download';
+  a.href = img;
+  a.download = 'brain-image.png';
+  a.textContent = '⬇ Download gambar';
+  p.append(a);
+ }
+
+ messages.append(p);
+ messages.scrollTop = messages.scrollHeight;
 }
 
-$('#menu').onclick=()=>$('#drawer').classList.toggle('open');
-$('#clear').onclick=()=>{history=[];messages.innerHTML='';add('ai','Percakapan baru dimulai.')};
-$('#theme').onchange=()=>document.body.style.background=$('#theme').value==='light'?'#e7e7e7':'#858585';
+$('#menu').onclick = () => {
+ $('#drawer').classList.toggle('open');
+};
+
+$('#clear').onclick = () => {
+ history = [];
+ messages.innerHTML = '';
+ add('ai','Percakapan baru dimulai.');
+};
+
+$('#theme').onchange = () => {
+ document.body.style.background =
+  $('#theme').value === 'light' ? '#e7e7e7' : '#858585';
+};
 
 async function send(){
-let q=$('#prompt').value.trim();if(!q)return;
-let f=$('#file').files[0],content=q;
-if(f)content+='\nFile '+f.name+':\n'+(await f.text()).slice(0,12000);
-add('user',q);history.push({role:'user',content});
-$('#prompt').value='';$('#file').value='';
-$('#status').textContent='ChatGPT AI sedang berpikir...';
-$('#send').disabled=true;
-try{
-let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
-let d=await r.json();if(!r.ok)throw Error(d.error);
-history.push({role:'assistant',content:d.answer});
-add('ai',d.answer);
-}catch(e){history.pop();add('ai','Error: '+e.message)}
-finally{$('#status').textContent='';$('#send').disabled=false}
+ const q = $('#prompt').value.trim();
+ if(!q)return;
+
+ const f = $('#file').files[0];
+ let content = q;
+
+ if(f){
+  content += '\nFile ' + f.name + ':\n' +
+   (await f.text()).slice(0,12000);
+ }
+
+ add('user',q);
+ history.push({role:'user',content});
+
+ $('#prompt').value = '';
+ $('#file').value = '';
+ $('#status').textContent = 'ChatGPT AI sedang berpikir...';
+ $('#send').disabled = true;
+
+ try{
+  const r = await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({messages:history})
+  });
+
+  const d = await r.json();
+  if(!r.ok)throw Error(d.error || 'Chat gagal.');
+
+  history.push({role:'assistant',content:d.answer});
+  add('ai',d.answer);
+
+ }catch(e){
+  history.pop();
+  add('ai','Error: ' + e.message);
+ }finally{
+  $('#status').textContent = '';
+  $('#send').disabled = false;
+ }
 }
 
-$('#form').onsubmit=e=>{e.preventDefault();send()};
-$('#prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#form').requestSubmit()}};
+$('#form').onsubmit = e => {
+ e.preventDefault();
+ send();
+};
 
-$('#image').onclick=async()=>{
-let prompt=$('#prompt').value.trim();
-if(!prompt){$('#status').textContent='Tulis prompt gambar terlebih dahulu.';return}
-add('user','Buat gambar: '+prompt);
-$('#image').disabled=true;
-$('#status').textContent='AI sedang membuat gambar...';
-try{
-let r=await fetch('/api/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
-let d=await r.json();if(!r.ok)throw Error(d.error);
-add('ai','Gambar berhasil dibuat.',d.image);$('#prompt').value='';
-}catch(e){add('ai','Gagal membuat gambar: '+e.message)}
-finally{$('#image').disabled=false;$('#status').textContent=''}
+$('#prompt').onkeydown = e => {
+ if(e.key === 'Enter' && !e.shiftKey){
+  e.preventDefault();
+  $('#form').requestSubmit();
+ }
+};
+
+// BRAIN IMAGE LOCAL GENERATOR
+$('#image').onclick = async () => {
+ const prompt = $('#prompt').value.trim();
+
+ if(!prompt){
+  $('#status').textContent = 'Tulis prompt gambar terlebih dahulu.';
+  return;
+ }
+
+ add('user','Buat gambar: ' + prompt);
+
+ $('#image').disabled = true;
+ $('#status').textContent = 'Brain Image sedang membuat gambar...';
+
+ try{
+  const r = await fetch('http://127.0.0.1:3001/api/image',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({prompt})
+  });
+
+  const d = await r.json();
+
+  if(!r.ok)throw Error(d.error || 'Gagal membuat gambar.');
+
+  add('ai','Gambar berhasil dibuat oleh Brain Image.',d.image);
+  $('#prompt').value = '';
+
+ }catch(e){
+  add('ai','Brain Image error: ' + e.message);
+ }finally{
+  $('#image').disabled = false;
+  $('#status').textContent = '';
+ }
 };
 </script>
+
 </body>
 </html>
